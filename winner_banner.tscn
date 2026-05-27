@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://1y1yu0ym8mkr"]
+
+[ext_resource type="Texture2D" uid="uid://bao0jk1ub8u68" path="res://Assets/EPM-playerwins.png" id="1_rywfh"]
+[ext_resource type="Texture2D" uid="uid://d22jxm21rbkxk" path="res://Assets/EPM-playerloses.png" id="2_4t0mw"]
+
+[node name="Winner_Banner" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Player_Win_Banner" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_rywfh")
+
+[node name="Player_Lose_Banner" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_4t0mw")

@@ -1,0 +1,55 @@
+[gd_scene load_steps=11 format=3 uid="uid://botbf321vbqvc"]
+
+[ext_resource type="Script" path="res://Main.gd" id="1_4parj"]
+[ext_resource type="Texture2D" uid="uid://num45nd81csc" path="res://Assets/EPM-background.png" id="2_q5vrl"]
+[ext_resource type="PackedScene" uid="uid://b1vxsa3w2u2l8" path="res://Begin_Button.tscn" id="3_ipg12"]
+[ext_resource type="PackedScene" uid="uid://x11g8snlr8k6" path="res://Player.tscn" id="4_teldr"]
+[ext_resource type="PackedScene" uid="uid://brrh2742atw5q" path="res://Opponent.tscn" id="5_hbmtx"]
+[ext_resource type="PackedScene" uid="uid://daql5b1slg6lj" path="res://Ball.tscn" id="6_4kgqd"]
+[ext_resource type="PackedScene" uid="uid://dpfjlghg5pfuy" path="res://score.tscn" id="7_8yo0k"]
+[ext_resource type="PackedScene" uid="uid://b8rslk1rlecxt" path="res://opponent_goal_area.tscn" id="8_n6qdr"]
+[ext_resource type="PackedScene" uid="uid://4c4i2t2m7crf" path="res://player_goal_area.tscn" id="9_qnw4e"]
+[ext_resource type="PackedScene" uid="uid://1y1yu0ym8mkr" path="res://winner_banner.tscn" id="10_v1xgh"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_4parj")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_q5vrl")
+offset = Vector2(320, 180)
+
+[node name="Begin_Button" parent="." instance=ExtResource("3_ipg12")]
+offset_left = 197.0
+offset_top = 202.0
+offset_right = 443.0
+offset_bottom = 256.0
+
+[node name="Player" parent="." instance=ExtResource("4_teldr")]
+visible = false
+position = Vector2(50, 229)
+
+[node name="Opponent" parent="." instance=ExtResource("5_hbmtx")]
+visible = false
+position = Vector2(590, 229)
+
+[node name="Ball" parent="." instance=ExtResource("6_4kgqd")]
+visible = false
+position = Vector2(320, 229)
+
+[node name="Score" parent="." instance=ExtResource("7_8yo0k")]
+
+[node name="Opponent_Goal_Area" parent="." instance=ExtResource("8_n6qdr")]
+position = Vector2(620, 228)
+
+[node name="Player_Goal_Area" parent="." instance=ExtResource("9_qnw4e")]
+position = Vector2(20, 228)
+
+[node name="Winner_Banner" parent="." instance=ExtResource("10_v1xgh")]
+offset_left = 173.0
+offset_top = 178.0
+offset_right = 213.0
+offset_bottom = 218.0
+
+[connection signal="pressed" from="Begin_Button" to="." method="_on_texture_button_pressed"]
+[connection signal="body_entered" from="Opponent_Goal_Area" to="." method="_on_opponent_goal_area_body_entered"]
+[connection signal="body_entered" from="Player_Goal_Area" to="." method="_on_player_goal_area_body_entered"]
