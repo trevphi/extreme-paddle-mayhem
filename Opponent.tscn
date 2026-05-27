@@ -7,6 +7,7 @@
 size = Vector2(6, 64)
 
 [node name="Opponent" type="CharacterBody2D"]
+motion_mode = 1
 script = ExtResource("1_y323d")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
